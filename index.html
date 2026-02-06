@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Caitlin 💚❤️</title>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  height:100vh;
+  background: radial-gradient(circle, #0b3d2e, #8b0000);
+  color:white;
+  overflow:hidden;
+  font-family:'Georgia', serif;
+}
+
+.vignette {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  box-shadow: inset 0 0 220px rgba(0,0,0,0.75);
+  z-index:10;
+}
+
+audio { display:none; }
+
+/* TRANSITION OVERLAY */
+#transition {
+  position:fixed;
+  inset:0;
+  background:black;
+  opacity:0;
+  pointer-events:none;
+  z-index:20;
+}
+
+/* FIRST SWEET PAGE */
+#introPage {
+  position:relative;
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  gap:30px;
+}
+
+.intro-photos {
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+
+.intro-photos img {
+  position:absolute;
+  width:180px;
+  height:180px;
+  object-fit:cover;
+  border-radius:24px;
+  opacity:0.6;
+  filter:blur(2px) brightness(0.8);
+  animation: float 8s ease-in-out infinite;
+}
+
+.intro-photos img:nth-child(1) { top:10%; left:8%; }
+.intro-photos img:nth-child(2) { top:65%; left:12%; animation-delay:2s; }
+.intro-photos img:nth-child(3) { top:25%; right:10%; animation-delay:4s; }
+
+@keyframes float {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-20px); }
+}
+
+.intro-text {
+  font-size:42px;
+  max-width:700px;
+  line-height:1.4;
+  text-shadow:0 0 25px hotpink;
+  z-index:2;
+}
+
+.next-btn {
+  font-size:22px;
+  padding:14px 32px;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+  background:linear-gradient(to right,#00ff99,#ff3366);
+  color:white;
+  z-index:2;
+  animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+  0% { box-shadow:0 0 10px #00ff99; }
+  50% { box-shadow:0 0 25px #ff3366; }
+  100% { box-shadow:0 0 10px #00ff99; }
+}
+
+/* QUESTION PAGE */
+#main { display:none; text-align:center; margin-top:80px; }
+
+h1 { font-size:52px; margin-bottom:40px; text-shadow:0 0 30px hotpink; }
+
+button { font-size:24px; padding:16px 36px; border-radius:40px; border:none; cursor:pointer; margin:20px; }
+
+#yes { background:linear-gradient(to right,#00ff99,#ff3366); color:white; }
+#no { background:#333; color:white; position:absolute; }
+
+/* FINAL PAGE */
+#final { display:none; position:relative; height:100vh; }
+
+.final-text {
+  position:absolute;
+  top:32%;
+  width:100%;
+  text-align:center;
+  font-size:80px;
+  color:#ffb6c1;
+  text-shadow:0 0 40px hotpink;
+  animation: fadeText 6s ease-in-out infinite;
+  z-index:4;
+}
+
+@keyframes fadeText { 0%,100%{opacity:0.4;} 50%{opacity:1;} }
+
+.orbit {
+  position:absolute;
+  width:180px;
+  height:180px;
+  border-radius:24px;
+  object-fit:cover;
+  filter: drop-shadow(0 0 35px rgba(255,20,147,0.9));
+  animation: heartMove 26s linear infinite;
+}
+
+@keyframes heartMove {
+  0%   { left:50%; top:50%; transform:translate(-50%, -320px); }
+  25%  { transform:translate(460px, -40px); }
+  50%  { transform:translate(-50%, 420px); }
+  75%  { transform:translate(-560px, -40px); }
+  100% { transform:translate(-50%, -320px); }
+}
+
+.pulse { animation:pulse 1.1s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{scale:1;} 50%{scale:1.18;} }
+
+.kiss, .petal {
+  position:absolute;
+  font-size:28px;
+  animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+  from { opacity:1; transform:translateY(0) scale(1); }
+  to { opacity:0; transform:translateY(-250px) scale(1.4); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="transition"></div>
+<div class="vignette"></div>
+<audio id="music" src="music.mp3" preload="auto"></audio>
+
+<!-- SWEET INTRO PAGE -->
+<div id="introPage">
+  <div class="intro-photos">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+  </div>
+
+  <div class="intro-text">
+    From the moment you walked into my life,
+    everything felt a little brighter, a little softer,
+    and a lot more meaningful 💚
+    <br><br>
+    This is just a small reminder of how special you are to me.
+  </div>
+
+  <button class="next-btn" onclick="goToQuestion()">Next ➜</button>
+</div>
+
+<!-- QUESTION PAGE -->
+<div id="main">
+  <h1>Caitlin Govender 💚❤️<br>Will you be my Valentine? 💕</h1>
+  <button id="yes">YES 💖</button>
+  <button id="no">NO 😢</button>
+</div>
+
+<!-- FINAL PAGE -->
+<div id="final">
+  <div class="final-text">
+    💖 BEST DECISION EVER 💖<br><br>
+    I love you baby 💋❤️💞
+  </div>
+
+  <img src="photo1.jpg" class="orbit">
+  <img src="photo2.jpg" class="orbit">
+  <img src="photo3.jpg" class="orbit">
+</div>
+
+<script>
+const music = document.getElementById("music");
+const transition = document.getElementById("transition");
+
+function cinematicTransition(callback) {
+  // 1. Heartbeat pulse
+  document.body.animate([
+    { transform: "scale(1)" },
+    { transform: "scale(1.03)" },
+    { transform: "scale(1)" }
+  ], { duration: 600, iterations: 2 });
+
+  // 2. Glow flash
+  transition.style.background = "radial-gradient(circle, #ff3366, black)";
+  transition.style.opacity = "0.9";
+
+  // 3. Petals/kisses
+  for (let i = 0; i < 25; i++) {
+    const el = document.createElement("div");
+    el.className = Math.random() > 0.5 ? "kiss" : "petal";
+    el.textContent = Math.random() > 0.5 ? "💋" : "🌹";
+    el.style.left = Math.random() * 100 + "%";
+    el.style.top = Math.random() * 100 + "%";
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 4000);
+  }
+
+  // 4. Soft fade
+  setTimeout(() => {
+    transition.style.opacity = "0";
+    callback();
+  }, 900);
+}
+
+function goToQuestion() {
+  music.currentTime = 0;
+  music.play().catch(()=>{});
+
+  cinematicTransition(() => {
+    document.getElementById("introPage").style.display = "none";
+    document.getElementById("main").style.display = "block";
+  });
+}
+
+no.onmouseover = () => {
+  no.style.left = Math.random()*80 + "%";
+  no.style.top = Math.random()*80 + "%";
+};
+
+yes.onclick = () => {
+  main.style.display = "none";
+  final.style.display = "block";
+
+  for(let i=0;i<20;i++){
+    const k=document.createElement("div");
+    k.className="kiss";
+    k.innerText="💋";
+    k.style.left=Math.random()*100+"%";
+    k.style.top=Math.random()*100+"%";
+    document.body.appendChild(k);
+    setTimeout(()=>k.remove(),3000);
+  }
+
+  setTimeout(()=>{
+    document.querySelectorAll(".orbit").forEach(o=>o.classList.add("pulse"));
+  },62000);
+};
+</script>
+
+</body>
+</html>
